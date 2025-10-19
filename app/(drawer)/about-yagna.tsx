@@ -2,22 +2,22 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import {
-    Dimensions,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import {
-    Card,
-    Chip,
-    Collapsible,
-    List,
-    Surface,
-    useTheme
+  Card,
+  Chip,
+  List,
+  Surface,
+  useTheme,
 } from 'react-native-paper';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Collapsible from 'react-native-collapsible'; // ✅ Correct import
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -44,13 +44,13 @@ const yagnaTypes: YagnaType[] = [
       'Purifies the environment',
       'Removes negative energies',
       'Brings peace and prosperity',
-      'Enhances spiritual growth'
+      'Enhances spiritual growth',
     ],
     duration: '1-3 hours',
     materials: ['Ghee', 'Wood', 'Herbs', 'Mantras'],
     significance: 'Fire is considered the mouth of God in Vedic tradition',
     icon: 'flame',
-    color: '#FF6B35'
+    color: '#FF6B35',
   },
   {
     id: '2',
@@ -61,13 +61,13 @@ const yagnaTypes: YagnaType[] = [
       'Divine blessings',
       'Mental peace',
       'Spiritual fulfillment',
-      'Family harmony'
+      'Family harmony',
     ],
     duration: '30 minutes - 2 hours',
     materials: ['Flowers', 'Incense', 'Lamp', 'Sweets'],
     significance: 'Direct communication with the divine',
     icon: 'flower',
-    color: '#8B4513'
+    color: '#8B4513',
   },
   {
     id: '3',
@@ -78,13 +78,13 @@ const yagnaTypes: YagnaType[] = [
       'Removes darkness',
       'Brings light and wisdom',
       'Creates positive vibrations',
-      'Unites community'
+      'Unites community',
     ],
     duration: '15-30 minutes',
     materials: ['Lamp', 'Camphor', 'Bell', 'Flowers'],
     significance: 'Light represents knowledge and dispels ignorance',
     icon: 'bulb',
-    color: '#DAA520'
+    color: '#DAA520',
   },
   {
     id: '4',
@@ -95,14 +95,14 @@ const yagnaTypes: YagnaType[] = [
       'Purifies the mind',
       'Reduces stress',
       'Creates joy',
-      'Strengthens faith'
+      'Strengthens faith',
     ],
     duration: '1-4 hours',
     materials: ['Musical instruments', 'Devotional songs', 'Mantras'],
     significance: 'Sound vibrations connect with cosmic energy',
     icon: 'musical-notes',
-    color: '#4CAF50'
-  }
+    color: '#4CAF50',
+  },
 ];
 
 interface FAQ {
@@ -113,20 +113,24 @@ interface FAQ {
 const faqs: FAQ[] = [
   {
     question: 'What is the significance of Yagna in Hindu culture?',
-    answer: 'Yagna is a sacred fire ritual that has been performed for thousands of years. It represents the connection between humans and the divine, purifying the environment and bringing spiritual benefits to all participants.'
+    answer:
+      'Yagna is a sacred fire ritual that has been performed for thousands of years. It represents the connection between humans and the divine, purifying the environment and bringing spiritual benefits to all participants.',
   },
   {
     question: 'Can I participate in Yagna ceremonies online?',
-    answer: 'Yes! Our live streaming allows you to participate virtually from anywhere in the world. You can watch, listen to mantras, and even make offerings through our digital platform.'
+    answer:
+      'Yes! Our live streaming allows you to participate virtually from anywhere in the world. You can watch, listen to mantras, and even make offerings through our digital platform.',
   },
   {
     question: 'What should I do during a live Yagna ceremony?',
-    answer: 'You can sit comfortably, listen to the mantras, and mentally participate in the prayers. Many people light a candle or incense at home to create a sacred atmosphere.'
+    answer:
+      'You can sit comfortably, listen to the mantras, and mentally participate in the prayers. Many people light a candle or incense at home to create a sacred atmosphere.',
   },
   {
     question: 'Are there specific times when Yagna is more effective?',
-    answer: 'Yes, certain times like sunrise, sunset, and during festivals are considered more auspicious. However, the intention and devotion matter more than the timing.'
-  }
+    answer:
+      'Yes, certain times like sunrise, sunset, and during festivals are considered more auspicious. However, the intention and devotion matter more than the timing.',
+  },
 ];
 
 export default function AboutYagnaScreen() {
@@ -136,7 +140,7 @@ export default function AboutYagnaScreen() {
   const [selectedYagnaType, setSelectedYagnaType] = useState<YagnaType | null>(null);
 
   const renderYagnaTypeCard = (yagnaType: YagnaType) => (
-    <Card 
+    <Card
       key={yagnaType.id}
       style={[styles.yagnaCard, { backgroundColor: theme.colors.surface }]}
       onPress={() => setSelectedYagnaType(yagnaType)}
@@ -154,21 +158,21 @@ export default function AboutYagnaScreen() {
               {yagnaType.nameHindi}
             </Text>
           </View>
-          <Chip 
+          <Chip
             style={[styles.durationChip, { backgroundColor: yagnaType.color }]}
             textStyle={{ color: 'white', fontSize: 12 }}
           >
             {yagnaType.duration}
           </Chip>
         </View>
-        
+
         <Text style={[styles.yagnaDescription, { color: theme.colors.onSurfaceVariant }]}>
           {yagnaType.description}
         </Text>
-        
+
         <View style={styles.benefitsContainer}>
           {yagnaType.benefits.slice(0, 2).map((benefit, index) => (
-            <Chip 
+            <Chip
               key={index}
               style={[styles.benefitChip, { backgroundColor: theme.colors.primaryContainer }]}
               textStyle={{ color: theme.colors.onPrimaryContainer, fontSize: 12 }}
@@ -182,7 +186,7 @@ export default function AboutYagnaScreen() {
   );
 
   const renderFAQItem = (faq: FAQ, index: number) => (
-    <Surface 
+    <Surface
       key={index}
       style={[styles.faqItem, { backgroundColor: theme.colors.surface }]}
       elevation={1}
@@ -194,13 +198,13 @@ export default function AboutYagnaScreen() {
         <Text style={[styles.faqQuestion, { color: theme.colors.onSurface }]}>
           {faq.question}
         </Text>
-        <Ionicons 
-          name={expandedFAQ === index ? 'chevron-up' : 'chevron-down'} 
-          size={20} 
-          color={theme.colors.onSurfaceVariant} 
+        <Ionicons
+          name={expandedFAQ === index ? 'chevron-up' : 'chevron-down'}
+          size={20}
+          color={theme.colors.onSurfaceVariant}
         />
       </TouchableOpacity>
-      
+
       <Collapsible collapsed={expandedFAQ !== index}>
         <View style={styles.faqAnswer}>
           <Text style={[styles.faqAnswerText, { color: theme.colors.onSurfaceVariant }]}>
@@ -213,7 +217,7 @@ export default function AboutYagnaScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
-      <ScrollView 
+      <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[styles.scrollContent, { paddingTop: insets.top + 20 }]}
         showsVerticalScrollIndicator={false}
@@ -240,9 +244,9 @@ export default function AboutYagnaScreen() {
               What is Yagna?
             </Text>
             <Text style={[styles.introText, { color: theme.colors.onSurfaceVariant }]}>
-              Yagna (यज्ञ) is a sacred fire ritual in Hindu tradition that involves offering 
-              various materials into a consecrated fire while chanting Vedic mantras. 
-              This ancient practice purifies the environment, removes negative energies, 
+              Yagna (यज्ञ) is a sacred fire ritual in Hindu tradition that involves offering
+              various materials into a consecrated fire while chanting Vedic mantras.
+              This ancient practice purifies the environment, removes negative energies,
               and brings spiritual benefits to all participants.
             </Text>
           </Card.Content>
@@ -253,9 +257,7 @@ export default function AboutYagnaScreen() {
           <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}>
             Types of Yagna Ceremonies
           </Text>
-          <View style={styles.yagnaTypesContainer}>
-            {yagnaTypes.map(renderYagnaTypeCard)}
-          </View>
+          <View style={styles.yagnaTypesContainer}>{yagnaTypes.map(renderYagnaTypeCard)}</View>
         </View>
 
         {/* Benefits Section */}
@@ -294,9 +296,7 @@ export default function AboutYagnaScreen() {
           <Text style={[styles.sectionTitle, { color: theme.colors.onBackground }]}>
             Frequently Asked Questions
           </Text>
-          <View style={styles.faqContainer}>
-            {faqs.map(renderFAQItem)}
-          </View>
+          <View style={styles.faqContainer}>{faqs.map(renderFAQItem)}</View>
         </View>
 
         {/* Call to Action */}
@@ -309,9 +309,11 @@ export default function AboutYagnaScreen() {
             <Text style={[styles.ctaDescription, { color: theme.colors.onPrimaryContainer }]}>
               Experience the divine energy of sacred ceremonies from anywhere in the world
             </Text>
-            <TouchableOpacity 
+            <TouchableOpacity
               style={[styles.ctaButton, { backgroundColor: theme.colors.primary }]}
-              onPress={() => {/* Navigate to live streams */}}
+              onPress={() => {
+                // Navigation or action goes here
+              }}
             >
               <Text style={[styles.ctaButtonText, { color: theme.colors.onPrimary }]}>
                 Watch Live Now
@@ -325,73 +327,22 @@ export default function AboutYagnaScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 20,
-    paddingBottom: 20,
-  },
-  headerGradient: {
-    padding: 24,
-    borderRadius: 16,
-    marginBottom: 20,
-  },
-  headerContent: {
-    alignItems: 'center',
-  },
-  headerTitle: {
-    fontSize: 28,
-    fontFamily: 'Mukta_700Bold',
-    marginBottom: 8,
-    textAlign: 'center',
-  },
-  headerSubtitle: {
-    fontSize: 16,
-    fontFamily: 'Mukta_400Regular',
-    textAlign: 'center',
-    opacity: 0.9,
-  },
-  introCard: {
-    marginBottom: 24,
-    borderRadius: 16,
-  },
-  introTitle: {
-    fontSize: 20,
-    fontFamily: 'Mukta_600SemiBold',
-    marginBottom: 12,
-  },
-  introText: {
-    fontSize: 16,
-    fontFamily: 'Mukta_400Regular',
-    lineHeight: 24,
-  },
-  section: {
-    marginBottom: 24,
-  },
-  sectionTitle: {
-    fontSize: 22,
-    fontFamily: 'Mukta_700Bold',
-    marginBottom: 16,
-  },
-  yagnaTypesContainer: {
-    gap: 16,
-  },
-  yagnaCard: {
-    borderRadius: 16,
-    elevation: 2,
-  },
-  yagnaCardContent: {
-    padding: 16,
-  },
-  yagnaCardHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
+  container: { flex: 1 },
+  scrollView: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingBottom: 20 },
+  headerGradient: { padding: 24, borderRadius: 16, marginBottom: 20 },
+  headerContent: { alignItems: 'center' },
+  headerTitle: { fontSize: 28, fontFamily: 'Mukta_700Bold', marginBottom: 8, textAlign: 'center' },
+  headerSubtitle: { fontSize: 16, fontFamily: 'Mukta_400Regular', textAlign: 'center', opacity: 0.9 },
+  introCard: { marginBottom: 24, borderRadius: 16 },
+  introTitle: { fontSize: 20, fontFamily: 'Mukta_600SemiBold', marginBottom: 12 },
+  introText: { fontSize: 16, fontFamily: 'Mukta_400Regular', lineHeight: 24 },
+  section: { marginBottom: 24 },
+  sectionTitle: { fontSize: 22, fontFamily: 'Mukta_700Bold', marginBottom: 16 },
+  yagnaTypesContainer: { gap: 16 },
+  yagnaCard: { borderRadius: 16, elevation: 2 },
+  yagnaCardContent: { padding: 16 },
+  yagnaCardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
   yagnaIcon: {
     width: 48,
     height: 48,
@@ -400,101 +351,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 12,
   },
-  yagnaCardText: {
-    flex: 1,
-  },
-  yagnaName: {
-    fontSize: 18,
-    fontFamily: 'Mukta_600SemiBold',
-    marginBottom: 2,
-  },
-  yagnaNameHindi: {
-    fontSize: 16,
-    fontFamily: 'NotoSansDevanagari_700Bold',
-  },
-  durationChip: {
-    height: 28,
-  },
-  yagnaDescription: {
-    fontSize: 14,
-    fontFamily: 'Mukta_400Regular',
-    lineHeight: 20,
-    marginBottom: 12,
-  },
-  benefitsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  benefitChip: {
-    height: 28,
-  },
-  benefitsCard: {
-    marginBottom: 24,
-    borderRadius: 16,
-  },
-  benefitsTitle: {
-    fontSize: 20,
-    fontFamily: 'Mukta_600SemiBold',
-    marginBottom: 16,
-  },
-  faqContainer: {
-    gap: 12,
-  },
-  faqItem: {
-    borderRadius: 12,
-    overflow: 'hidden',
-  },
-  faqHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 16,
-  },
-  faqQuestion: {
-    fontSize: 16,
-    fontFamily: 'Mukta_600SemiBold',
-    flex: 1,
-    marginRight: 12,
-  },
-  faqAnswer: {
-    paddingHorizontal: 16,
-    paddingBottom: 16,
-  },
-  faqAnswerText: {
-    fontSize: 14,
-    fontFamily: 'Mukta_400Regular',
-    lineHeight: 20,
-  },
-  ctaCard: {
-    borderRadius: 16,
-    marginTop: 8,
-  },
-  ctaContent: {
-    alignItems: 'center',
-    padding: 24,
-  },
-  ctaTitle: {
-    fontSize: 20,
-    fontFamily: 'Mukta_700Bold',
-    marginTop: 16,
-    marginBottom: 8,
-    textAlign: 'center',
-  },
-  ctaDescription: {
-    fontSize: 14,
-    fontFamily: 'Mukta_400Regular',
-    textAlign: 'center',
-    marginBottom: 20,
-    opacity: 0.8,
-  },
-  ctaButton: {
-    paddingHorizontal: 32,
-    paddingVertical: 12,
-    borderRadius: 24,
-  },
-  ctaButtonText: {
-    fontSize: 16,
-    fontFamily: 'Mukta_600SemiBold',
-  },
+  yagnaCardText: { flex: 1 },
+  yagnaName: { fontSize: 18, fontFamily: 'Mukta_600SemiBold', marginBottom: 2 },
+  yagnaNameHindi: { fontSize: 16, fontFamily: 'NotoSansDevanagari_700Bold' },
+  durationChip: { height: 28 },
+  yagnaDescription: { fontSize: 14, fontFamily: 'Mukta_400Regular', lineHeight: 20, marginBottom: 12 },
+  benefitsContainer: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  benefitChip: { height: 28 },
+  benefitsCard: { marginBottom: 24, borderRadius: 16 },
+  benefitsTitle: { fontSize: 20, fontFamily: 'Mukta_600SemiBold', marginBottom: 16 },
+  faqContainer: { gap: 12 },
+  faqItem: { borderRadius: 12, overflow: 'hidden' },
+  faqHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 16 },
+  faqQuestion: { fontSize: 16, fontFamily: 'Mukta_600SemiBold', flex: 1, marginRight: 12 },
+  faqAnswer: { paddingHorizontal: 16, paddingBottom: 16 },
+  faqAnswerText: { fontSize: 14, fontFamily: 'Mukta_400Regular', lineHeight: 20 },
+  ctaCard: { borderRadius: 16, marginTop: 8 },
+  ctaContent: { alignItems: 'center', padding: 24 },
+  ctaTitle: { fontSize: 20, fontFamily: 'Mukta_700Bold', marginTop: 16, marginBottom: 8, textAlign: 'center' },
+  ctaDescription: { fontSize: 14, fontFamily: 'Mukta_400Regular', textAlign: 'center', marginBottom: 20, opacity: 0.8 },
+  ctaButton: { paddingHorizontal: 32, paddingVertical: 12, borderRadius: 24 },
+  ctaButtonText: { fontSize: 16, fontFamily: 'Mukta_600SemiBold' },
 });

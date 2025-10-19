@@ -7,11 +7,15 @@
     "icon": "./assets/images/icon.png",
     "scheme": "yagyabhagwan",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": false,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.yagyabhagwan.app",
       "buildNumber": "1.0.0"
+    },
+	 "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
     },
     "android": {
       "adaptiveIcon": {
@@ -52,7 +56,9 @@
             "backgroundColor": "#1A1A1A"
           }
         }
-      ]
+      ],
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

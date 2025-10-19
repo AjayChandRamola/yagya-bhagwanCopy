@@ -17,6 +17,8 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+/android/build
+/android/gradle
 
 # Metro
 .metro-health-check*
@@ -36,8 +38,9 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-app-example
+# IDE and editor files
+.idea/
+.vscode/
 
-# generated native folders
-/ios
-/android
+# example app
+app-example
